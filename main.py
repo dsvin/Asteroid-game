@@ -20,6 +20,7 @@ def main():
                 return
         screen.fill((0,0,0))
         play.draw(screen)
+        play.update(dt)
         pygame.display.flip()
         dt = h.tick(60)/1000
 
