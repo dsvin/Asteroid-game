@@ -6,6 +6,7 @@ from player import *
 from asteroid import *
 from asteroidfield import AsteroidField
 from shooting import Shot
+import random
 def main():
     pygame.init()
     print("Starting Asteroids!")
@@ -41,6 +42,11 @@ def main():
             if collide == True:
                 print("Game Over!")
                 sys.exit()
+            for b in bullets:
+                c = b.collision(ast)
+                if c == True:
+                    b.kill()
+                    ast.split()
 
         pygame.display.flip()
         dt = h.tick(60)/1000
